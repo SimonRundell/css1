@@ -1,0 +1,744 @@
+/* =============================================================
+   1.  CSS Custom Properties  (variables)
+   ============================================================= */
+:root {
+  --ec-bg:            #f4f4f9;
+  --ec-surface:       #ffffff;
+  --ec-surface-2:     #eaeaf2;
+  --ec-teal:          #007a78;
+  --ec-teal-light:    #009896;
+  --ec-teal-dark:     #005a58;
+  --ec-teal-glow:     rgba(0, 122, 120, 0.1);
+  --ec-white:         #ffffff;
+  --ec-text:          #1a1a2e;
+  --ec-text-muted:    #55557a;
+  --ec-border:        #d2d2e8;
+  --ec-code-bg:       #eaeaf2;
+  --ec-demo-bg:       #f0f0f8;
+  --ec-demo-border:   #c8c8e0;
+  --ec-element-bg:    #007a78;
+  --ec-element-text:  #ffffff;
+  --ec-margin-hint:   rgba(180, 120, 0, 0.18);
+  --ec-grid-hint:     rgba(180, 60, 60, 0.25);
+  --ec-item-1:        #00b4b2;
+  --ec-item-2:        #7c6af7;
+  --ec-item-3:        #f06f6f;
+  --ec-item-4:        #f0a06f;
+  --font-ui:          'Trebuchet MS', 'Lucida Sans Unicode', sans-serif;
+  --font-code:        'Courier New', Courier, monospace;
+  --radius-sm:        4px;
+  --radius-md:        8px;
+  --radius-lg:        12px;
+  --transition-fast:  150ms ease;
+  --transition-med:   300ms ease;
+}
+
+/* =============================================================
+   2.  CSS Reset / Base
+   ============================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  background: var(--ec-bg);
+  color: var(--ec-text);
+  font-family: var(--font-ui);
+  height: 100%;
+}
+
+/* =============================================================
+   3.  App Layout
+   ============================================================= */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.tab-content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 100px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* =============================================================
+   4.  Header
+   ============================================================= */
+.app-header {
+  background: var(--ec-bg);
+  border-bottom: 1px solid var(--ec-border);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.header-logo {
+  height: 44px;
+  width: auto;
+}
+
+.header-titles {
+  flex: 1;
+}
+
+.header-title {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--ec-teal);
+  font-family: var(--font-ui);
+  font-weight: bold;
+}
+
+.header-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--ec-text-muted);
+}
+
+.header-attr-link {
+  font-size: 0.78rem;
+  color: var(--ec-teal-light);
+  text-decoration: none;
+  border: 1px solid var(--ec-teal-dark);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.header-attr-link:hover {
+  background: var(--ec-teal);
+  color: var(--ec-bg);
+  border-color: var(--ec-teal);
+}
+
+/* =============================================================
+   5.  Tab Navigation
+   ============================================================= */
+.tab-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--ec-surface);
+  border-bottom: 1px solid var(--ec-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tab-nav::-webkit-scrollbar { display: none; }
+
+.tab-nav-inner {
+  display: flex;
+  padding: 0 1rem;
+  min-width: max-content;
+}
+
+.tab-btn {
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--ec-text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.tab-btn:hover {
+  color: var(--ec-text);
+  background: var(--ec-teal-glow);
+}
+
+.tab-btn.active {
+  color: var(--ec-teal);
+  border-bottom-color: var(--ec-teal);
+}
+
+/* =============================================================
+   6.  Tab Content Area
+   ============================================================= */
+.section-h2 {
+  font-size: 1.4rem;
+  color: var(--ec-text);
+  font-family: var(--font-ui);
+  margin: 2rem 0 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ec-border);
+}
+
+.section-h3 {
+  font-size: 1rem;
+  color: var(--ec-teal-light);
+  font-family: var(--font-ui);
+  margin: 1.5rem 0 0.5rem;
+}
+
+.section-p {
+  line-height: 1.75;
+  color: var(--ec-text);
+  margin: 0.75rem 0;
+}
+
+.section-p code,
+.inline-code {
+  font-family: var(--font-code);
+  font-size: 0.85em;
+  background: var(--ec-surface-2);
+  color: var(--ec-teal-light);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.callout-box {
+  background: var(--ec-surface);
+  border: 1px solid var(--ec-border);
+  border-left: 4px solid var(--ec-teal-dark);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: var(--ec-text-muted);
+}
+
+.callout-box strong {
+  color: var(--ec-text);
+}
+
+/* =============================================================
+   7.  Demo Containers  (DemoContainer)
+   ============================================================= */
+.demo-container {
+  background: var(--ec-surface);
+  border: 1px solid var(--ec-demo-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.demo-container-title {
+  color: var(--ec-teal);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 1rem;
+  font-family: var(--font-ui);
+}
+
+.demo-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.demo-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.demo-preview {
+  flex: 1;
+}
+
+/* =============================================================
+   8.  Demo Viewport    (simulated browser frame)
+   ============================================================= */
+.demo-viewport {
+  position: relative;
+  background: var(--ec-demo-bg);
+  border: 2px dashed var(--ec-demo-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  min-height: 120px;
+  transition: width var(--transition-med), height var(--transition-med);
+}
+
+.demo-viewport::before {
+  content: 'container';
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 0.65rem;
+  color: var(--ec-text-muted);
+  font-family: var(--font-code);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* =============================================================
+   9.  Demo Elements    (.demo-element, .demo-item-*)
+   ============================================================= */
+.demo-element {
+  background: var(--ec-element-bg);
+  color: var(--ec-element-text);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1.25rem;
+  font-family: var(--font-code);
+  font-size: 0.8rem;
+  font-weight: bold;
+  white-space: nowrap;
+  transition: all var(--transition-med);
+}
+
+/* =============================================================
+   10. Demo Overlays    (margin hints, grid lines)
+   ============================================================= */
+.margin-overlay-left,
+.margin-overlay-right,
+.margin-overlay-top,
+.margin-overlay-bottom {
+  position: absolute;
+  background: var(--ec-margin-hint);
+  transition: opacity var(--transition-fast);
+  pointer-events: none;
+}
+
+/* =============================================================
+   11. Slider Controls
+   ============================================================= */
+.slider-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--ec-text-muted);
+}
+
+.slider-value-pill {
+  background: var(--ec-teal);
+  color: var(--ec-bg);
+  border-radius: 20px;
+  padding: 1px 8px;
+  font-size: 0.7rem;
+  font-family: var(--font-code);
+  font-weight: bold;
+}
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--ec-border);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ec-teal);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+input[type='range']:hover::-webkit-slider-thumb {
+  background: var(--ec-teal-light);
+}
+
+/* =============================================================
+   12. Radio Controls
+   ============================================================= */
+.radio-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.radio-label {
+  font-size: 0.78rem;
+  color: var(--ec-text-muted);
+}
+
+.radio-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.radio-option {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-family: var(--font-code);
+  background: var(--ec-surface-2);
+  color: var(--ec-text-muted);
+  border: 1px solid var(--ec-border);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+.radio-option:hover {
+  border-color: var(--ec-teal-dark);
+  color: var(--ec-text);
+}
+
+.radio-option.active {
+  background: var(--ec-teal);
+  color: var(--ec-bg);
+  border-color: var(--ec-teal);
+  font-weight: bold;
+}
+
+/* =============================================================
+   13. Toggle Buttons
+   ============================================================= */
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-family: var(--font-ui);
+  cursor: pointer;
+  border: 1px solid var(--ec-border);
+  background: var(--ec-surface-2);
+  color: var(--ec-text-muted);
+  transition: all var(--transition-fast);
+}
+
+.toggle-btn.active {
+  background: var(--ec-teal);
+  color: var(--ec-bg);
+  border-color: var(--ec-teal);
+}
+
+.toggle-btn::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+  transition: opacity var(--transition-fast);
+}
+
+.toggle-btn.active::before {
+  opacity: 1;
+}
+
+/* =============================================================
+   14. Code Blocks
+   ============================================================= */
+.code-block-wrapper {
+  position: relative;
+  margin: 1.25rem 0;
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--ec-teal);
+  overflow: hidden;
+}
+
+.code-block-wrapper pre {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  background: var(--ec-code-bg);
+  overflow-x: auto;
+  font-family: var(--font-code);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--ec-surface-2);
+  border: 1px solid var(--ec-border);
+  color: var(--ec-text-muted);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  font-size: 0.7rem;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  transition: all var(--transition-fast);
+}
+
+.copy-btn:hover {
+  background: var(--ec-teal);
+  color: var(--ec-bg);
+  border-color: var(--ec-teal);
+}
+
+/* =============================================================
+   15. Attribution Box
+   ============================================================= */
+.attribution-box {
+  background: var(--ec-white);
+  border-left: 4px solid var(--ec-teal);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.attribution-box h3 {
+  color: var(--ec-teal);
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.attribution-box p {
+  color: var(--ec-text-muted);
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+  line-height: 1.6;
+}
+
+.attribution-box a {
+  color: var(--ec-teal);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ec-teal-dark);
+}
+
+.attribution-box a:hover {
+  color: var(--ec-text-muted);
+}
+
+.attribution-link-btn {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 6px 14px;
+  background: var(--ec-teal-muted);
+  color: var(--ec-bg);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-family: var(--font-ui);
+  transition: all var(--transition-fast);
+}
+
+.attribution-link-btn:hover {
+  background: var(--ec-teal-light);
+  border-bottom: none;
+}
+
+/* =============================================================
+   16. Decision Tree
+   ============================================================= */
+.decision-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.dt-breadcrumb {
+  font-size: 0.75rem;
+  color: var(--ec-text-muted);
+  margin-bottom: 0.75rem;
+  font-family: var(--font-code);
+}
+
+.dt-question {
+  background: var(--ec-surface);
+  border: 1px solid var(--ec-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.dt-question h3 {
+  color: var(--ec-text);
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.dt-options {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.dt-btn {
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--ec-border);
+  background: var(--ec-surface-2);
+  color: var(--ec-text);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  transition: all var(--transition-fast);
+}
+
+.dt-btn:hover {
+  border-color: var(--ec-teal);
+  background: var(--ec-teal-glow);
+}
+
+.dt-btn.yes { border-color: var(--ec-teal); }
+.dt-btn.no  { border-color: var(--ec-text-muted); }
+
+.dt-result {
+  background: var(--ec-teal-glow);
+  border: 1px solid var(--ec-teal);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.dt-result h3 {
+  color: var(--ec-teal);
+  margin: 0 0 0.5rem;
+}
+
+.dt-result p {
+  color: var(--ec-text-muted);
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+}
+
+.dt-result-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.dt-jump-btn {
+  padding: 6px 16px;
+  background: var(--ec-teal);
+  color: var(--ec-bg);
+  border: none;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-family: var(--font-ui);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.dt-jump-btn:hover {
+  background: var(--ec-teal-light);
+}
+
+.dt-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ec-surface-2);
+  border: 1px solid var(--ec-border);
+  color: var(--ec-text-muted);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 0.8rem;
+  font-family: var(--font-ui);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.dt-reset-btn:hover {
+  border-color: var(--ec-teal);
+  color: var(--ec-teal);
+}
+
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.85rem;
+}
+
+.summary-table th {
+  background: var(--ec-surface-2);
+  color: var(--ec-teal);
+  text-align: left;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--ec-border);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.summary-table td {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--ec-border);
+  vertical-align: top;
+  line-height: 1.5;
+  color: var(--ec-text-muted);
+}
+
+.summary-table tr:nth-child(even) td {
+  background: var(--ec-surface);
+}
+
+.summary-table code {
+  font-family: var(--font-code);
+  font-size: 0.8em;
+  color: var(--ec-teal-light);
+}
+
+/* =============================================================
+   17. Utility Classes
+   ============================================================= */
+.learn-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.learn-list li {
+  background: var(--ec-surface);
+  border: 1px solid var(--ec-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  color: var(--ec-text);
+  font-size: 0.9rem;
+}
+
+.learn-list li:hover {
+  border-color: var(--ec-teal);
+  background: var(--ec-teal-glow);
+  color: var(--ec-teal-light);
+}
+
+.learn-list li span {
+  color: var(--ec-teal);
+  font-weight: bold;
+  margin-right: 0.5rem;
+}
+
+/* =============================================================
+   18. Responsive       (@media max-width: 768px)
+   ============================================================= */
+@media (max-width: 768px) {
+  .demo-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .app-header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .header-attr-link {
+    font-size: 0.7rem;
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "css-centering-guide",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 5173
+    },
+    {
+      "name": "tft-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "D:\\toolsforteaching"],
+      "port": 5174
+    },
+    {
+      "name": "python-playground",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "D:\\pythonPlayground"],
+      "port": 5175
+    },
+    {
+      "name": "escaperoomrca",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "D:\\escaperoomrca"],
+      "port": 5173
+    }
+  ]
+}
